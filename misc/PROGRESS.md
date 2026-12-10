@@ -9,11 +9,13 @@
 - ~~YAML rule matching~~
 - JSON findings output
 - JSON output validation by constructing an attack timeline with an LLM
+- implemented check for hayabusa installation and to use it 
+- a main cli tool
 
 # Update 
 The project went through a total restructuring, both architecturally and on a psychological level, regarding what this project is to be and do
 
-Last updated: 26 November 2026
+Last updated: 10 December 2026
 
 ![mama mia](images.jpg)
 
