@@ -2,7 +2,7 @@ from pathlib import Path
 import sqlite3
 import shutil
 import os
-from fileInfo import info
+from .fileInfo import computeHash
 
 
 #the code keeps growing aaah i can't stop it , it looking like a speghatti mama mia 
@@ -50,8 +50,6 @@ class scenarios:
         shutil.copy2(filepath, destination)
 
         file_name = filepath.name
-        fileinfo = info(destination)
-
         cursor = conn.cursor()
         try:
             cursor.execute(
@@ -59,7 +57,7 @@ class scenarios:
                 INSERT INTO files (filename,file_path,sha256)
                 VALUES(?,?,?)
                 """,
-                (file_name,str(destination),fileinfo.computeHash())
+                (file_name, str(destination), computeHash(destination))
             )
             conn.commit()
 
