@@ -8,17 +8,6 @@ If further investigation is needed, a small agentic loop is used with a configur
  
 See [PROGRESS.md](./misc/PROGRESS.md) for implemented features, planned work, and scrapped ideas.
 
-███████╗██╗   ██╗████████╗    
-██╔════╝██║   ██║╚══██╔══╝   
-█████╗  ██║   ██║   ██║      
-██╔══╝  ╚██╗ ██╔╝   ██║      
-███████╗ ╚████╔╝    ██║      
-╚══════╝  ╚═══╝     ╚═╝      
-
-       E V T . A I
-  WINDOWS EVENT INTELLIGENCE
-
-  > Parse. Correlate. Investigate.
 
 ## Why This Project
 
