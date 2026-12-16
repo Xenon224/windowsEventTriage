@@ -8,6 +8,9 @@ If further investigation is needed, a small agentic loop is used with a configur
  
 See [PROGRESS.md](./misc/PROGRESS.md) for implemented features, planned work, and scrapped ideas.
 
+## Usage
+
+Run `python main.py -s <scenario-name>`, then paste an EVTX file path each time it prompts you. Type `exit` when you have added all the files; the files are ingested into the scenario and Hayabusa runs.
 
 ## Why This Project
 

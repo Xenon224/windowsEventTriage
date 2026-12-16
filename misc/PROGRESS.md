@@ -15,7 +15,7 @@
 # Update 
 The project went through a total restructuring, both architecturally and on a psychological level, regarding what this project is to be and do
 
-Last updated: 10 December 2026
+Last updated: 16 December 2026
 
 ![mama mia](images.jpg)
 

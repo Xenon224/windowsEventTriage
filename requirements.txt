@@ -1,3 +1,5 @@
 python-evtx==0.8.1
 lxml==6.2.1
 pandas==3.1.2
+openai==3.71.0
+python-dotenv==1.0.1

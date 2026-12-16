@@ -16,6 +16,9 @@ FROG = r"""
   > Parse. Correlate. Investigate.
 """
 
+# so yeah the cli was built with ai and my edits.
+# so much slop i had to sit through , my lazy ahh should've just code it
+#but hey makes my life easier
 
 def build_parser():
     parser = argparse.ArgumentParser(
@@ -28,22 +31,12 @@ def build_parser():
         required=True,
         help="scenario name to create or use",
     )
-    parser.add_argument(
-        "-f",
-        "--file",
-        required=True,
-        help="EVTX file to ingest",
-    )
     return parser
 
 
 def main():
     parser = build_parser()
     args = parser.parse_args()
-
-    source = Path(args.file).expanduser()
-    if not source.is_file():
-        parser.error(f"file does not exist: {source}")
 
     if (
         not args.scenario
@@ -54,20 +47,40 @@ def main():
 
     from core.ingestNstore import digestion
     from core.scenario import scenarios
+    from core.externalTool import use
 
     print(FROG)
     scenario = scenarios()
     scenario.newSetup(args.scenario)
-    folder, connection = scenario.openSetup(args.scenario)
-    scenario.addFile(source, folder, connection)
+    while True:
+        try:
+            location = input("EVTX file path (or 'exit' to run Hayabusa): ").strip()
+        except EOFError:
+            print()
+            break
 
-    ingest = digestion(args.scenario)
-    try:
-        ingest.store(source.name)
-    finally:
-        ingest.con.close()
+        if location.lower() == "exit":
+            break
+        if not location:
+            continue
 
-    print(f"Ingested {source.name} into scenario '{args.scenario}'.")
+        source = Path(location).expanduser()
+        if not source.is_file():
+            print(f"File does not exist: {source}")
+            continue
+
+        folder, connection = scenario.openSetup(args.scenario)
+        scenario.addFile(source, folder, connection)
+
+        ingest = digestion(args.scenario)
+        try:
+            ingest.store(source.name)
+        finally:
+            ingest.con.close()
+
+        print(f"Ingested {source.name} into scenario '{args.scenario}'.")
+
+    use(args.scenario)
 
 
 if __name__ == "__main__":
